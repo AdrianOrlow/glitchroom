@@ -1,0 +1,57 @@
+{
+  "id": "checksum-rain",
+  "name": "Checksum rain",
+  "description": "Dense restart cells contain staggered shift bursts and a wide entropy weave, producing repeated digital streaks instead of an uncontrolled decode collapse.",
+  "pipeline": {
+    "version": 2,
+    "seed": "checksum-rain",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "jpeg.restart-1",
+        "kind": "jpeg.restart",
+        "enabled": true,
+        "params": {
+          "bandsPerRow": 18
+        }
+      },
+      {
+        "id": "block.rotate-1",
+        "kind": "block.rotate",
+        "enabled": true,
+        "params": {
+          "start": 0.12,
+          "end": 0.9,
+          "amount": -0.032
+        }
+      },
+      {
+        "id": "jpeg.byteMutation-1",
+        "kind": "jpeg.byteMutation",
+        "enabled": true,
+        "params": {
+          "events": 14,
+          "burst": 2,
+          "rangeStart": 8,
+          "rangeEnd": 92,
+          "mode": "shift",
+          "amount": 19
+        }
+      },
+      {
+        "id": "jpeg.interleave-1",
+        "kind": "jpeg.interleave",
+        "enabled": true,
+        "params": {
+          "firstStart": 10,
+          "secondStart": 58,
+          "length": 28,
+          "chunks": 14
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

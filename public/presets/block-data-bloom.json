@@ -1,0 +1,37 @@
+{
+  "id": "block-data-bloom",
+  "name": "Data bloom",
+  "description": "A concentrated coefficient burst tears through the low frequencies without resampling the photograph.",
+  "pipeline": {
+    "version": 2,
+    "seed": "data-bloom",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.xor-1",
+        "kind": "block.xor",
+        "enabled": true,
+        "params": {
+          "start": 0.22,
+          "end": 0.34,
+          "mask": 96,
+          "frequencyStart": 0,
+          "frequencyEnd": 0.14
+        }
+      },
+      {
+        "id": "block.dcDrift-1",
+        "kind": "block.dcDrift",
+        "enabled": true,
+        "params": {
+          "position": 0.24,
+          "amount": -84,
+          "restartFraction": 2
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

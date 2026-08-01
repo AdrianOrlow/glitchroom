@@ -1,0 +1,40 @@
+{
+  "id": "block-mosaic-echo",
+  "name": "Mosaic echo",
+  "description": "A strip of real JPEG blocks is transplanted across the frame with its native detail intact.",
+  "pipeline": {
+    "version": 2,
+    "seed": "mosaic-echo",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.rearrange-1",
+        "kind": "block.rearrange",
+        "enabled": true,
+        "params": {
+          "segment": 0.45,
+          "source": 0.08,
+          "target": 0.62,
+          "length": 0.3,
+          "mode": "duplicate",
+          "restartFraction": 2
+        }
+      },
+      {
+        "id": "block.exchangeAc-1",
+        "kind": "block.exchangeAc",
+        "enabled": true,
+        "params": {
+          "start": 0.34,
+          "end": 0.68,
+          "blockOffset": 0.14,
+          "frequencyStart": 0.04,
+          "frequencyEnd": 0.58
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

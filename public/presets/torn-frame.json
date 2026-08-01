@@ -1,0 +1,41 @@
+{
+  "id": "torn-frame",
+  "name": "Torn frame",
+  "description": "A wide restart interval, then a reversed slice and a duplicated block. Structural damage confined to two bands, with the rest of the frame intact.",
+  "pipeline": {
+    "version": 2,
+    "seed": "torn-frame",
+    "source": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "jpeg.restart-1",
+        "kind": "jpeg.restart",
+        "enabled": true,
+        "params": {
+          "bandsPerRow": 4
+        }
+      },
+      {
+        "id": "jpeg.reverse-1",
+        "kind": "jpeg.reverse",
+        "enabled": true,
+        "params": {
+          "rangeStart": 44,
+          "rangeEnd": 46
+        }
+      },
+      {
+        "id": "jpeg.duplicate-1",
+        "kind": "jpeg.duplicate",
+        "enabled": true,
+        "params": {
+          "sourceStart": 20,
+          "length": 2,
+          "targetStart": 70
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

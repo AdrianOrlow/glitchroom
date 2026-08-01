@@ -1,0 +1,35 @@
+{
+  "id": "fine-grain",
+  "name": "Fine grain",
+  "description": "Restarts stripped, then a dense low-bit flip. Damage propagates freely but each hit is small, so it reads as texture rather than structure.",
+  "pipeline": {
+    "version": 2,
+    "seed": "fine-grain",
+    "source": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "jpeg.restart-1",
+        "kind": "jpeg.restart",
+        "enabled": true,
+        "params": {
+          "bandsPerRow": 0
+        }
+      },
+      {
+        "id": "jpeg.byteMutation-1",
+        "kind": "jpeg.byteMutation",
+        "enabled": true,
+        "params": {
+          "events": 18,
+          "burst": 1,
+          "rangeStart": 0,
+          "rangeEnd": 92,
+          "mode": "xor",
+          "amount": 3
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

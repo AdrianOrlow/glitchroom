@@ -1,0 +1,45 @@
+{
+  "id": "spectral-melt",
+  "name": "Spectral melt",
+  "description": "A mismatched quantization field softens fine detail while rotated mid frequencies pull the photograph into a broad, liquid compression haze.",
+  "pipeline": {
+    "version": 2,
+    "seed": "spectral-melt",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.quantMismatch-1",
+        "kind": "block.quantMismatch",
+        "enabled": true,
+        "params": {
+          "strength": 1.55,
+          "radialBias": -0.58
+        }
+      },
+      {
+        "id": "block.rotate-1",
+        "kind": "block.rotate",
+        "enabled": true,
+        "params": {
+          "start": 0.06,
+          "end": 0.94,
+          "amount": 0.095
+        }
+      },
+      {
+        "id": "block.frequencyTruncate-1",
+        "kind": "block.frequencyTruncate",
+        "enabled": true,
+        "params": {
+          "start": 0.18,
+          "end": 0.82,
+          "cutoff": 0.58,
+          "direction": "above"
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

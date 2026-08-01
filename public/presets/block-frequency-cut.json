@@ -1,0 +1,36 @@
+{
+  "id": "block-frequency-cut",
+  "name": "Frequency cut",
+  "description": "Native 8x8 frequency bands rotate coherently across one wide structural tear.",
+  "pipeline": {
+    "version": 2,
+    "seed": "frequency-cut",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.frequencyTruncate-1",
+        "kind": "block.frequencyTruncate",
+        "enabled": true,
+        "params": {
+          "start": 0.31,
+          "end": 0.43,
+          "cutoff": 0.38,
+          "direction": "above"
+        }
+      },
+      {
+        "id": "block.rotate-1",
+        "kind": "block.rotate",
+        "enabled": true,
+        "params": {
+          "start": 0.31,
+          "end": 0.43,
+          "amount": 0.18
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

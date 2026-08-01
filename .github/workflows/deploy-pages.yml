@@ -1,0 +1,86 @@
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --network-concurrency 1
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Typecheck
+        run: yarn typecheck
+
+      - name: Unit tests
+        run: yarn vitest run
+
+      - name: Build
+        run: yarn build
+
+      - name: Verify the built page carries its metadata
+        run: |
+          set -euo pipefail
+          html=build/client/index.html
+          test -f "$html"
+          grep -q 'rel="stylesheet"' "$html" || {
+            echo "::error::index.html has no stylesheet link; the site would deploy unstyled."
+            exit 1
+          }
+          grep -q '<title>glitchroom' "$html" || {
+            echo "::error::index.html has no real title; prerendering did not run."
+            exit 1
+          }
+          grep -q 'property="og:image"' "$html" || {
+            echo "::error::index.html is missing its Open Graph tags."
+            exit 1
+          }
+          test -f build/client/CNAME
+          test -f build/client/og.jpg
+          test -f build/client/favicon.ico
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/client
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

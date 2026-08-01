@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "presets": [
+    "banded-shear.json",
+    "fine-grain.json",
+    "torn-frame.json",
+    "weave.json",
+    "block-crystal-drift.json",
+    "block-data-bloom.json",
+    "block-frequency-cut.json",
+    "block-mosaic-echo.json",
+    "neon-faultline.json",
+    "spectral-melt.json",
+    "memory-staircase.json",
+    "checksum-rain.json"
+  ]
+}

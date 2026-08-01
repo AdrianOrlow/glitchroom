@@ -1,0 +1,6 @@
+language js
+
+`Math.$member` as $access where {
+  $member <: `random`,
+  register_diagnostic(span=$access, message="Math.random() is banned in processing code — the same seed must produce a bit-identical result. Use createRng() from @/utils/random/createRng instead.", severity="error")
+}

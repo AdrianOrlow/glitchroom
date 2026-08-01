@@ -1,0 +1,33 @@
+{
+  "id": "weave",
+  "name": "Weave",
+  "description": "Two distant restart-bounded regions trade entropy data on a 320 px reference grid, preserving the glitch scale on larger files.",
+  "pipeline": {
+    "version": 2,
+    "seed": "weave",
+    "source": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "jpeg.restart-1",
+        "kind": "jpeg.restart",
+        "enabled": true,
+        "params": {
+          "bandsPerRow": 8
+        }
+      },
+      {
+        "id": "jpeg.interleave-1",
+        "kind": "jpeg.interleave",
+        "enabled": true,
+        "params": {
+          "firstStart": 18,
+          "secondStart": 62,
+          "length": 12,
+          "chunks": 8
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

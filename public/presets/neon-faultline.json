@@ -1,0 +1,49 @@
+{
+  "id": "neon-faultline",
+  "name": "Neon faultline",
+  "description": "A narrow low-frequency coefficient fracture pushes colour and luminance apart, while a short DC drift turns it into one bright horizontal faultline.",
+  "pipeline": {
+    "version": 2,
+    "seed": "neon-faultline",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.xor-1",
+        "kind": "block.xor",
+        "enabled": true,
+        "params": {
+          "start": 0.44,
+          "end": 0.52,
+          "mask": 192,
+          "frequencyStart": 0,
+          "frequencyEnd": 0.11
+        }
+      },
+      {
+        "id": "block.dcDrift-1",
+        "kind": "block.dcDrift",
+        "enabled": true,
+        "params": {
+          "position": 0.455,
+          "amount": 108,
+          "restartFraction": 0.75
+        }
+      },
+      {
+        "id": "block.exchangeAc-1",
+        "kind": "block.exchangeAc",
+        "enabled": true,
+        "params": {
+          "start": 0.43,
+          "end": 0.54,
+          "blockOffset": 0.09,
+          "frequencyStart": 0.08,
+          "frequencyEnd": 0.32
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

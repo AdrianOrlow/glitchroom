@@ -1,0 +1,64 @@
+{
+  "id": "memory-staircase",
+  "name": "Memory staircase",
+  "description": "Three short block swaps climb through separate restart-sized regions, building a rhythmic cut-and-paste staircase instead of one large duplicated tear.",
+  "pipeline": {
+    "version": 2,
+    "seed": "memory-staircase",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.rearrange-1",
+        "kind": "block.rearrange",
+        "enabled": true,
+        "params": {
+          "segment": 0.2,
+          "source": 0.08,
+          "target": 0.54,
+          "length": 0.13,
+          "mode": "swap",
+          "restartFraction": 1
+        }
+      },
+      {
+        "id": "block.rearrange-2",
+        "kind": "block.rearrange",
+        "enabled": true,
+        "params": {
+          "segment": 0.47,
+          "source": 0.2,
+          "target": 0.68,
+          "length": 0.11,
+          "mode": "swap",
+          "restartFraction": 1.5
+        }
+      },
+      {
+        "id": "block.rearrange-3",
+        "kind": "block.rearrange",
+        "enabled": true,
+        "params": {
+          "segment": 0.74,
+          "source": 0.34,
+          "target": 0.8,
+          "length": 0.09,
+          "mode": "swap",
+          "restartFraction": 2
+        }
+      },
+      {
+        "id": "block.rotate-1",
+        "kind": "block.rotate",
+        "enabled": true,
+        "params": {
+          "start": 0.16,
+          "end": 0.86,
+          "amount": -0.048
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

@@ -1,0 +1,35 @@
+{
+  "id": "banded-shear",
+  "name": "Banded shear",
+  "description": "Tight restart interval turns a sparse high-bit mutation into horizontal bands instead of one long smear. The house style.",
+  "pipeline": {
+    "version": 2,
+    "seed": "banded-shear",
+    "source": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "jpeg.restart-1",
+        "kind": "jpeg.restart",
+        "enabled": true,
+        "params": {
+          "bandsPerRow": 6
+        }
+      },
+      {
+        "id": "jpeg.byteMutation-1",
+        "kind": "jpeg.byteMutation",
+        "enabled": true,
+        "params": {
+          "events": 4,
+          "burst": 1,
+          "rangeStart": 18,
+          "rangeEnd": 78,
+          "mode": "xor",
+          "amount": 64
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}

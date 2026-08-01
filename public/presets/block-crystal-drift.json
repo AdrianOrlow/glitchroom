@@ -1,0 +1,37 @@
+{
+  "id": "block-crystal-drift",
+  "name": "Crystal drift",
+  "description": "A broad DC displacement and native DCT texture exchange cut one coherent band through the frame.",
+  "pipeline": {
+    "version": 2,
+    "seed": "crystal-drift",
+    "source": "jpeg",
+    "engine": "jpeg",
+    "demosaic": 3,
+    "steps": [
+      {
+        "id": "block.dcDrift-1",
+        "kind": "block.dcDrift",
+        "enabled": true,
+        "params": {
+          "position": 0.28,
+          "amount": 72,
+          "restartFraction": 1.5
+        }
+      },
+      {
+        "id": "block.exchangeAc-1",
+        "kind": "block.exchangeAc",
+        "enabled": true,
+        "params": {
+          "start": 0.26,
+          "end": 0.4,
+          "blockOffset": 0.18,
+          "frequencyStart": 0.03,
+          "frequencyEnd": 0.42
+        }
+      }
+    ]
+  },
+  "referenceWidth": 320
+}
