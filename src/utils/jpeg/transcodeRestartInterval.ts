@@ -203,7 +203,7 @@ export const rewriteJpegCoefficients = (
 
   if (!headers.baseline) {
     throw new Error(
-      "Only baseline sequential JPEGs can be re-framed with restart markers — this file is progressive or arithmetic-coded.",
+      "Only baseline sequential JPEGs can be re-framed with restart markers - this file is progressive or arithmetic-coded.",
     );
   }
 

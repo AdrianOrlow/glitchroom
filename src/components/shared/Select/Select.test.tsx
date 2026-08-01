@@ -9,8 +9,8 @@ const stringOptions = [
 ] as const;
 
 const numberOptions = [
-  { value: 0, label: "0 — linear" },
-  { value: 11, label: "11 — DHT" },
+  { value: 0, label: "0 - linear" },
+  { value: 11, label: "11 - DHT" },
 ] as const;
 
 describe("<Select />", () => {

@@ -434,7 +434,7 @@ const PreviewCanvas = ({
           data-testid={PREVIEW_STALE_TEST_ID}
           className="pointer-events-none absolute inset-x-0 top-0 bg-red-950/90 px-3 py-2 text-center text-xs text-red-200"
         >
-          A step failed, so this is the picture <em>before</em> it — not the
+          A step failed, so this is the picture <em>before</em> it - not the
           recipe in the sidebar.
         </div>
       ) : undefined}

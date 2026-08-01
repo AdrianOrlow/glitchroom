@@ -94,8 +94,8 @@ const PresetBar = ({
               <p className="mt-0.5 text-xs text-neutral-500">
                 {isPresetModified
                   ? isCustomSelected
-                    ? "Modified — overwrite it or save as new"
-                    : "Modified — save as a new preset"
+                    ? "Modified - overwrite it or save as new"
+                    : "Modified - save as a new preset"
                   : "Preset applied"}
               </p>
               {isPresetModified ? (

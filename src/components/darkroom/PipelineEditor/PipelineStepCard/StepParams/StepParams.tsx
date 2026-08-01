@@ -41,7 +41,7 @@ const StepParams = ({ step, frame, onChange }: Props) => {
               ? "0 strips restart markers entirely."
               : intervalMcu === undefined
                 ? "Density is relative, so it holds at any resolution."
-                : `= ${intervalMcu} MCU at this resolution — relative, so the preview and the export agree.`
+                : `= ${intervalMcu} MCU at this resolution - relative, so the preview and the export agree.`
           }
           onChange={(next) => onChange({ bandsPerRow: next })}
         />
@@ -219,7 +219,7 @@ const StepParams = ({ step, frame, onChange }: Props) => {
     case "bayer.swapGreens":
       return (
         <p className="text-xs text-neutral-500">
-          No parameters — both green photosites change places in every 2x2
+          No parameters - both green photosites change places in every 2x2
           block.
         </p>
       );

@@ -5,7 +5,7 @@ export const SITE_NAME = "glitchroom";
 export const SITE_TITLE = "glitchroom";
 
 export const SITE_DESCRIPTION =
-  "Controlled, parameterised glitch art for JPEG files. Corrupt the entropy stream and the DCT coefficients directly, with seeded and reproducible results. Runs entirely in your browser — nothing is uploaded.";
+  "Controlled, parameterised glitch art for JPEG files. Corrupt the entropy stream and the DCT coefficients directly, with seeded and reproducible results. Runs entirely in your browser - nothing is uploaded.";
 
 export const SITE_THEME_COLOR = "#0a0a0a";
 

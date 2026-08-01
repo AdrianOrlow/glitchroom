@@ -1,7 +1,7 @@
 # glitchroom
 
 A personal glitch-art darkroom for controlled, parameterised damage to photographic
-files at the data level — in the entropy stream for JPEG, and before demosaicing
+files at the data level - in the entropy stream for JPEG, and before demosaicing
 for RAW.
 
 This is not a photo editor and these are not filters. There is no blur, no
@@ -15,9 +15,9 @@ external API, no service worker. It deploys as a static site.
 
 | Phase | Scope | State |
 | --- | --- | --- |
-| 1 | JPEG path — byte mutation, restart-interval transcoding, structural ops | Done |
-| 2 | RAW path — LibRaw → WASM, Bayer mosaic operations | Deferred |
-| 3 | Parameters — seeded PRNG, XMP, local presets, ordered pipeline | Done |
+| 1 | JPEG path - byte mutation, restart-interval transcoding, structural ops | Done |
+| 2 | RAW path - LibRaw → WASM, Bayer mosaic operations | Deferred |
+| 3 | Parameters - seeded PRNG, XMP, local presets, ordered pipeline | Done |
 
 Phase 3 was pulled forward into Phase 1 on purpose: the pipeline had to be an
 ordered, serialisable list from the beginning, or the JPEG UI would have needed
@@ -63,7 +63,7 @@ rules govern everything in this path:
 1. **Never create or break an `0xFF` sequence.** Inside the entropy stream,
    `0xFF` only legally appears as part of a stuffed `FF 00` pair or a restart
    marker. Write an `0xFF` anywhere else and the decoder stops reading and
-   rejects the file — you get an error, not a glitch. `mutateBytes` therefore
+   rejects the file - you get an error, not a glitch. `mutateBytes` therefore
    refuses to touch a byte that is `0xFF` or that follows one, and never writes
    `0xFF` as a new value.
 2. **Restart markers are the main control.** They reset DC prediction, so damage
@@ -74,7 +74,7 @@ rules govern everything in this path:
 ### Restart-interval transcoding, losslessly
 
 `canvas.toBlob()` gives no control over the restart interval, and neither
-`jpeg-js` nor `@jsquash/jpeg` (MozJPEG) exposes one — the former emits no `DRI`
+`jpeg-js` nor `@jsquash/jpeg` (MozJPEG) exposes one - the former emits no `DRI`
 segment at all, the latter has no such encode option. So glitchroom does the
 transcode itself, at the coefficient level:
 
@@ -95,7 +95,7 @@ symbols.
 
 Only baseline sequential Huffman JPEGs can be transcoded. Progressive and
 arithmetic-coded files are refused with an explicit message, and the rest of the
-pipeline still runs on them — byte-level operations do not care about the frame
+pipeline still runs on them - byte-level operations do not care about the frame
 type.
 
 ### Structural operations
@@ -133,7 +133,7 @@ Damage can be confined to part of the frame. A region is drawn by dragging on
 the photograph, and any step can be bound to one.
 
 This works because of where the operations already live. At photographic
-resolutions every operation — including the four named `jpeg.*` — runs on
+resolutions every operation - including the four named `jpeg.*` - runs on
 decoded DCT coefficients addressed through the 320 px reference grid, so a
 rectangle on screen maps to a set of grid cells and from there to native blocks
 in every component. A single region therefore covers the same part of the
@@ -171,7 +171,7 @@ Two limits are worth knowing:
   damage away; mutating after it turns the same damage into bands. Steps
   reorder by drag-and-drop, and each can be disabled without being deleted.
 - **All randomness is seeded.** `Math.random()` is banned in `src/utils/**` and
-  `src/workers/**` by a Biome GritQL plugin (`plugins/no-math-random.grit`) —
+  `src/workers/**` by a Biome GritQL plugin (`plugins/no-math-random.grit`) -
   the same seed has to produce a bit-identical result or a shared link means
   nothing. Each step draws from its own fork of the seed, so toggling one step
   does not reshuffle the others.
@@ -179,7 +179,7 @@ Two limits are worth knowing:
   packet in an `APP1` segment, which touches only header segments and leaves the
   entropy-coded data byte for byte identical to the preview.
 - **Presets are files.** They live in `public/presets/` as versioned JSON, listed
-  by `index.json`, and are validated against the schema on load — a malformed
+  by `index.json`, and are validated against the schema on load - a malformed
   preset is skipped, never applied. The UI applies them, imports one from disk,
   and exports the current pipeline as a new one named after its seed. A unit
   test parses every preset shipped in the repository, so a broken one fails the
@@ -187,15 +187,15 @@ Two limits are worth knowing:
 
 ### Adding a preset
 
-Drop a JSON file into `public/presets/`, add its name to `index.json`, done —
+Drop a JSON file into `public/presets/`, add its name to `index.json`, done -
 no rebuild needed for the file to be picked up, and the test suite will tell you
 immediately if the shape is wrong.
 
 ## Exported metadata
 
 The photographer's EXIF survives. Coefficient transcoding copies every segment
-but the Huffman and restart tables, so `APP1` — camera, lens, exposure,
-copyright — comes through the pipeline untouched.
+but the Huffman and restart tables, so `APP1` - camera, lens, exposure,
+copyright - comes through the pipeline untouched.
 
 On top of that the export records that it happened here. `Software` becomes a
 list rather than a replacement: `Ver.1.01` from the camera becomes
@@ -206,7 +206,7 @@ does not append a second copy.
 Writing that tag means rebuilding the TIFF block. IFD entries are a fixed-size
 array, so adding one shifts every offset past it; the structure is read out and
 re-emitted whole, with sub-IFDs followed and rebuilt so their pointers stay
-valid. EXIF this parser cannot understand is left exactly as it was — keeping
+valid. EXIF this parser cannot understand is left exactly as it was - keeping
 someone's metadata matters more than recording ours on top of it.
 
 PNG is re-encoded from pixels by the canvas and keeps nothing, so the source
@@ -217,7 +217,7 @@ both written before the first `IDAT`.
 
 ```txt
 src/
-  utils/jpeg/      parsing, mutation, Huffman transcoding — no DOM, no React
+  utils/jpeg/      parsing, mutation, Huffman transcoding - no DOM, no React
   utils/pipeline/  pipeline execution, recipe migration, XMP
   utils/exif/      TIFF reader/writer for the Software tag
   utils/png/       PNG chunk writer for the metadata the canvas drops
@@ -236,7 +236,7 @@ than averaging full-resolution damage into noise. The hover preview shows that
 same bitmap at a readable size.
 
 The two stores are kept apart on purpose. `pipelineStore` holds the recipe and
-only the recipe — everything in it is serialised into a link, a preset and the
+only the recipe - everything in it is serialised into a link, a preset and the
 XMP packet. `maskStore` holds the regions, which are deliberately none of those
 things, and that separation is what lets a preset replace the whole pipeline
 without disturbing a region drawn around the subject of the photograph.
@@ -257,7 +257,7 @@ every push to `main` and publishes `build/client` to GitHub Pages at
 because all three have been silently absent before.
 
 `react-router.config.ts` sets `prerender: ["/"]`. Without it, `ssr: false` emits
-a placeholder shell — no stylesheet link and a `Loading...` title — which means
+a placeholder shell - no stylesheet link and a `Loading...` title - which means
 an unstyled page and nothing for a social scraper to read. Prerendering the one
 route produces real HTML with the real head.
 
@@ -291,7 +291,7 @@ the binding against. None of that exists yet.
 
 ## Conventions
 
-This repository follows the standards in [CLAUDE.md](CLAUDE.md) — Biome, BDD-style
+This repository follows the standards in [CLAUDE.md](CLAUDE.md) - Biome, BDD-style
 tests colocated with their subject, Zod for anything arriving from outside, and
 the project layout described there. Three deliberate deviations, all noted here
 rather than hidden:

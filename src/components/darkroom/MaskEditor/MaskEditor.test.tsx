@@ -83,7 +83,7 @@ describe("<MaskEditor />", () => {
       expect(onUpdate).toHaveBeenCalledWith("mask-1", { name: "Sky" });
     });
 
-    it("offers no coordinate sliders — the picture is the control", () => {
+    it("offers no coordinate sliders - the picture is the control", () => {
       const { queryByLabelText } = renderEditor({ masks: [buildMask()] });
 
       expect(queryByLabelText("Left")).not.toBeInTheDocument();

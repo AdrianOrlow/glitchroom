@@ -1,8 +1,8 @@
-# CLAUDE.md — Front-End Standards
+# CLAUDE.md - Front-End Standards
 
 > **Purpose of this file:** condensed, machine-readable reference of all front-end standards from
 > `docs/frontend/`. Use it as context when generating developer tasks, scoping tickets, reviewing PRs,
-> writing acceptance criteria, or scaffolding new projects. Every rule below is enforceable — if a
+> writing acceptance criteria, or scaffolding new projects. Every rule below is enforceable - if a
 > task contradicts it, the task description must call out the deviation explicitly and reference an
 > approval from the Technical Leader.
 
@@ -33,16 +33,16 @@ When generating developer tasks based on this document:
 | Language | TypeScript | >= 5.9 | Strict mode assumed. |
 | UI lib | React | >= 19 | |
 | Build tool | Vite | >= 7 | |
-| Routing | React Router | >= 7.9 | **Framework Mode** — not the legacy data router setup. |
+| Routing | React Router | >= 7.9 | **Framework Mode** - not the legacy data router setup. |
 | Styling | Tailwind CSS | >= 4 | Utility-first; avoid custom CSS unless unavoidable. |
-| State (default) | React Context + `useState` | — | First reach. |
-| State (complex) | Zustand | — | When Context is the wrong tool (perf, persistence, middleware). |
-| HTTP | Axios | — | Use interceptors for auth/error handling. |
-| Schema validation | Zod | — | Validate every API response; derive TS types from schemas. |
-| Linter + formatter | Biome | — | Replaces ESLint + Prettier. Base ruleset + Unicorn overrides. |
-| Unit tests | Vitest + React Testing Library + React Test Renderer | — | Target coverage **95–100%**. |
-| E2E tests | Playwright + Gherkin | — | All happy paths. |
-| Component docs | Storybook | — | Living style guide for shared/design-system components. |
+| State (default) | React Context + `useState` | - | First reach. |
+| State (complex) | Zustand | - | When Context is the wrong tool (perf, persistence, middleware). |
+| HTTP | Axios | - | Use interceptors for auth/error handling. |
+| Schema validation | Zod | - | Validate every API response; derive TS types from schemas. |
+| Linter + formatter | Biome | - | Replaces ESLint + Prettier. Base ruleset + Unicorn overrides. |
+| Unit tests | Vitest + React Testing Library + React Test Renderer | - | Target coverage **95–100%**. |
+| E2E tests | Playwright + Gherkin | - | All happy paths. |
+| Component docs | Storybook | - | Living style guide for shared/design-system components. |
 
 When you write a task that introduces a library, **default to "use the existing tool"**. Suggest a
 new dependency only when nothing in the table above can do the job, and flag it as needing TL
@@ -64,7 +64,7 @@ approval.
 |   |   |   |- [ComponentName]/
 |   |   |- [domain-name]/           # Domain-specific components (home, admin, quiz, ...)
 |   |       |- [ComponentName]/
-|   |- services/                    # API clients — encapsulated per backend
+|   |- services/                    # API clients - encapsulated per backend
 |   |   |- [api-name]/              # e.g. api/, cms/
 |   |       |- schemas/             # Zod schemas / data models
 |   |       |- client/              # Axios instance + config
@@ -89,7 +89,7 @@ Hard rules:
 - **Every API client is encapsulated** under `src/services/[api-name]/`. Pages/components must not
   instantiate Axios or call `axios.get` directly.
 - **All reusable code is easy to find.** If a util/type/constant is used in more than one domain, it
-  belongs in `src/utils/`, `src/types/`, or `src/constants/` — not next to a single component.
+  belongs in `src/utils/`, `src/types/`, or `src/constants/` - not next to a single component.
 
 When a ticket spans multiple files, follow the structure above when adding new files. Do not invent
 new top-level folders without TL approval.
@@ -121,11 +121,11 @@ Tasks that create files must use these patterns in acceptance criteria.
 
 Three principles:
 
-1. **Encapsulation** — types, utils, constants, and subcomponents used by only one component live
+1. **Encapsulation** - types, utils, constants, and subcomponents used by only one component live
    inside that component's folder. If they're shared, they get promoted to globals.
-2. **Minimization** — only create files/folders that are actually needed. No empty `index.ts`,
+2. **Minimization** - only create files/folders that are actually needed. No empty `index.ts`,
    `types.ts` etc. just for show.
-3. **Mirroring** — folder structure mirrors the component tree (parent → subcomponent folders
+3. **Mirroring** - folder structure mirrors the component tree (parent → subcomponent folders
    nested).
 
 Canonical layout for a component:
@@ -182,13 +182,13 @@ Acceptance-criteria phrasing for testing tasks should mirror Given/When/Then so 
 
 ### 4.1 Fundamentals
 
-- Node 24+, Yarn 1.22+, TypeScript 5.9+ — see §1.
+- Node 24+, Yarn 1.22+, TypeScript 5.9+ - see §1.
 - New projects must declare engines in `package.json` matching these versions.
 
 ### 4.2 React stack
 
 - React 19+, Vite 7+, Tailwind 4+, React Router 7.9+ in **Framework Mode**.
-- Storybook for any component intended for `shared/` or design-system reuse — a shared component
+- Storybook for any component intended for `shared/` or design-system reuse - a shared component
   without a story is incomplete.
 
 ### 4.3 State management
@@ -223,7 +223,7 @@ Acceptance-criteria phrasing for testing tasks should mirror Given/When/Then so 
 
 ---
 
-## 5. Definition of Done — copy/paste into tickets
+## 5. Definition of Done - copy/paste into tickets
 
 ```md
 - [ ] Code follows folder structure (docs/frontend/conventions/PROJECT_STRUCTURE.md)

@@ -180,7 +180,7 @@ const MaskEditor = ({
 
             {!mask.appliesToAllSteps && used === 0 ? (
               <p className="px-1 text-[11px] text-neutral-500">
-                No step selects it yet — pick it in a step's settings.
+                No step selects it yet - pick it in a step's settings.
               </p>
             ) : undefined}
           </div>
